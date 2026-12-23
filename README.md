@@ -4,7 +4,7 @@ Dashboard ejecutivo de ventas orientado a la toma de decisiones estratégicas: K
 
 **▶ [Ver demo en vivo](https://estela-oviedo-data.github.io/Sales-Executive-Dashboard/reports/dashboard-ventas-ejecutivo.html)**
 
-![Vista general del dashboard](images/dashboard-overview.png..png)
+![Vista general del dashboard](images/dashboard-overview.png)
 
 > Los datos son sintéticos y se generan con fines demostrativos. No corresponden a ninguna empresa real.
 
@@ -44,27 +44,27 @@ Dashboard ejecutivo de ventas orientado a la toma de decisiones estratégicas: K
 
 ## Modelo de datos
 
-Modelo dimensional en estrella con la tabla de hechos `Ventas` y las dimensiones `Clientes`, `Productos`, `Categorías`, `Vendedores`, `Calendario`, `MétodosPago` y `Sucursales`. El detalle de columnas estará en `docs/diccionario-de-datos.md`.
+Modelo previsto para la versión Power BI (en desarrollo): esquema en estrella con la tabla de hechos `Ventas` y las dimensiones `Clientes`, `Productos`, `Categorías`, `Vendedores`, `Calendario`, `MétodosPago` y `Sucursales`. El detalle de columnas estará en `docs/diccionario-de-datos.md`.
 
 ## Tecnologías
 
-- HTML, CSS y JavaScript (dashboard interactivo sin dependencias externas)
+- HTML, CSS y JavaScript (dashboard interactivo y generación de los datos sintéticos, sin dependencias externas)
 - Power BI y DAX (versión `.pbix`, en desarrollo)
-- Python (generación del dataset)
 - Git y GitHub Pages
 
 ## Estructura del repositorio
 
 ```
 Sales-Executive-Dashboard
-├── data            Datasets de ejemplo (CSV)
-├── reports         Dashboard (HTML y .pbix)
-├── docs            Diccionario de datos, documentación técnica y manual de usuario
-├── images          Capturas de pantalla
-├── presentation    Presentación ejecutiva
+├── images
+│   └── dashboard-overview.png             Captura del dashboard
+├── reports
+│   └── dashboard-ventas-ejecutivo.html    Dashboard interactivo
 ├── README.md
 └── LICENSE
 ```
+
+**Próximamente:** `data` (datasets en CSV), `docs` (diccionario de datos y documentación técnica), `presentation` (presentación ejecutiva) y la versión `.pbix` de Power BI. Ver el [roadmap](#roadmap).
 
 ## Cómo usarlo
 
