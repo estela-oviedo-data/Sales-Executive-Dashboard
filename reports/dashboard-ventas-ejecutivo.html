@@ -101,9 +101,10 @@ const fy=+$('fy').value,fb=+$('fb').value;
 const rs=rows.filter(r=>(!fy||r.y==fy)&&(fb<0||r.b==fb));
 const S=sum(rs,'s'),O=sum(rs,'o'),G=sum(rs,'mg'),T=sum(rs,'tg');
 let cur,prev;if(fy){cur=S;prev=sum(rows.filter(r=>r.y==fy-1&&(fb<0||r.b==fb)),'s')}else{cur=sum(rows.filter(r=>r.t>=22&&(fb<0||r.b==fb)),'s');prev=sum(rows.filter(r=>r.t>=10&&r.t<22&&(fb<0||r.b==fb)),'s')}
+const cp=Math.round(S/T*1000)/1000; // cumplimiento redondeado, igual a lo que se muestra
 const yoy=prev?cur/prev-1:null;
 const ser=series(fb);let last=ser[33]/ser[32]-1;
-const kp=[['Ventas totales',fm(S)],['Transacciones',Math.round(O).toLocaleString('es-AR')],['Ticket promedio',(S/O).toFixed(0)],['Margen de ganancia',fm(G)],['Rentabilidad',pc(G/S)],['Clientes activos',Math.round(O*.58).toLocaleString('es-AR')],['Nuevos clientes',Math.round(O*.58*.14).toLocaleString('es-AR')],['Crec. mensual (oct vs sep)',pc(last),last],['Crec. anual',yoy==null?'s/d':pc(yoy),yoy],['Cumplimiento de objetivos',pc(S/T),S/T-1]];
+const kp=[['Ventas totales',fm(S)],['Transacciones',Math.round(O).toLocaleString('es-AR')],['Ticket promedio',(S/O).toFixed(0)],['Margen de ganancia',fm(G)],['Rentabilidad',pc(G/S)],['Clientes activos',Math.round(O*.58).toLocaleString('es-AR')],['Nuevos clientes',Math.round(O*.58*.14).toLocaleString('es-AR')],['Crec. mensual (oct vs sep)',pc(last),last],['Crec. anual',yoy==null?'s/d':pc(yoy),yoy],['Cumplimiento de objetivos',pc(cp),cp-1]];
 $('kpis').innerHTML=kp.map(k=>`<div class="k"><small>${k[0]}</small><b>${k[1]}</b>${k[2]!=null?`<i class="${k[2]>=0?'up':'dn'}"> ${k[2]>=0?'▲':'▼'}</i>`:''}</div>`).join('');
 // categorías
 const mx=Math.max(...CT.map((_,i)=>sum(rs.filter(r=>r.c==i),'s')));
@@ -130,7 +131,7 @@ const cg=CT.map((c,i)=>{const a=sum(rows.filter(r=>r.c==i&&r.t>=22&&(fb<0||r.b==
 al.push(`Categoría emergente: ${cg[0][0]} (${pc(cg[0][1])} interanual, últimos 12 meses).`);
 const dc=cg[cg.length-1];al.push(dc[1]<0?`Categoría en declive: ${dc[0]} (${pc(dc[1])} interanual). Revisar precios y surtido.`:`Categoría de menor crecimiento: ${dc[0]} (${pc(dc[1])}).`);
 const mn=Math.min(...fp.map(p=>p.f)),mi=fp.findIndex(p=>p.f==mn);if(fp.length)al.push(`Riesgo estacional: el mes más bajo previsto es ${MS[(34+mi)%12]} con ${fm(mn)}.`);
-if(S/T<1)al.push(`Objetivos: cumplimiento de ${pc(S/T)} en la selección actual. Priorizar acciones comerciales.`);
+if(cp<1)al.push(`Objetivos: cumplimiento de ${pc(cp)} en la selección actual. Priorizar acciones comerciales.`);
 if(sv.length>1)al.push(`Vendedor con mayor proyección: ${sv[0].n} (${sv[0].b}).`);
 $('al').innerHTML=al.map(a=>`<li>${a}</li>`).join('')}
 function drawChart(ser,fp,pick){
